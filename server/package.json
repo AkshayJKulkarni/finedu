@@ -1,0 +1,19 @@
+{
+  "name": "finedu-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0",
+    "cors": "^2.8.5",
+    "mongoose": "^7.0.3",
+    "sqlite3": "^5.1.6",
+    "dotenv": "^16.0.3",
+    "@vitalets/google-translate-api": "^9.2.0"
+  }
+}
