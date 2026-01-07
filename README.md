@@ -179,13 +179,6 @@ npm run build
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 👨💻 Author
-
-**Akshay J Kulkarni**
-- GitHub: [@akshayjkulkarni](https://github.com/akshayjkulkarni)
-- LinkedIn: [Akshay J Kulkarni](https://linkedin.com/in/akshay-j-kulkarni)
-- Email: akshay.kulkarni@example.com
-
 ## 🙏 Acknowledgments
 
 - Financial content curated from industry best practices
