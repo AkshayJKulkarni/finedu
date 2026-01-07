@@ -2,6 +2,7 @@ import express from 'express'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import User from '../models/User.js'
+import { sendOTPEmail, sendOTPConsole } from '../utils/emailService.js'
 
 // In-memory OTP storage (use Redis in production)
 const otpStore = new Map()
@@ -86,9 +87,27 @@ router.post('/forgot-password', async (req, res) => {
       expires: Date.now() + 5 * 60 * 1000
     })
 
-    console.log(`OTP for ${email}: ${otp}`) // In production, send via email
+    // Try to send email, fallback to console in development
+    let emailResult
+    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+      emailResult = await sendOTPEmail(email, otp)
+    } else {
+      emailResult = sendOTPConsole(email, otp)
+    }
     
-    res.json({ message: 'OTP sent to email' })
+    if (emailResult.success) {
+      res.json({ 
+        message: 'OTP sent to email',
+        mode: emailResult.mode || 'email'
+      })
+    } else {
+      // Fallback to console if email fails
+      sendOTPConsole(email, otp)
+      res.json({ 
+        message: 'OTP sent (check console in development mode)',
+        mode: 'console'
+      })
+    }
   } catch (error) {
     console.error('Forgot password error:', error)
     res.status(500).json({ error: 'Server error' })
